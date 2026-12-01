@@ -13,7 +13,7 @@ namespace BuildTweaks
     {
         public const string GUID = "felih.BuildTweaks";
         public const string NAME = "Build Tweaks";
-        public const string VERSION = "1.6.0";
+        public const string VERSION = "1.6.1";
 
         internal static ManualLogSource Log;
         internal static ConfigEntry<bool> FreeRemove;

@@ -1,7 +1,7 @@
 {
   "name": "BuildTweaks",
-  "version_number": "1.6.0",
-  "website_url": "https://github.com/Felihens/BuildTweaks",
+  "version_number": "1.6.1",
+  "website_url": "https://github.com/AbsollKeeper/BuildTweaks",
   "description": "Support colour before you build, undo, area repair, fine placement, free removal with materials to your inventory, snapping for chests and furniture, more angles. Client-side.",
   "dependencies": [
     "denikson-BepInExPack_Valheim-5.4.2351"
