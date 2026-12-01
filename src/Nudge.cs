@@ -61,6 +61,9 @@ namespace BuildTweaks
 
         private static void Try(KeyboardShortcut key, Vector3 move)
         {
+            // a plain arrow nudges only with Ctrl and Alt up: other mods use Ctrl/Alt + arrows (Plant Easily's
+            // Ctrl + arrows sizes its crop grid, the user, 2026-11-30)
+            if (!HasModifiers(key) && CtrlOrAlt()) { if (_held == key.MainKey) _held = KeyCode.None; return; }
             bool go = false;
             if (Plugin.Pressed(key)) { go = true; _held = key.MainKey; _repeatAt = Time.time + RepeatAfter; }
             else if (_held == key.MainKey && Plugin.Held(key) && Time.time >= _repeatAt) { go = true; _repeatAt = Time.time + RepeatEvery; }
@@ -68,6 +71,18 @@ namespace BuildTweaks
             _offset = Vector3.ClampMagnitude(_offset + move, MaxOffset);
             if (_offset.sqrMagnitude < 0.000001f) _offset = Vector3.zero;
             _shownUntil = Time.time + 1.5f;
+        }
+
+        private static bool HasModifiers(KeyboardShortcut key)
+        {
+            foreach (KeyCode k in key.Modifiers) return true;
+            return false;
+        }
+
+        private static bool CtrlOrAlt()
+        {
+            return Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl)
+                || Input.GetKey(KeyCode.LeftAlt) || Input.GetKey(KeyCode.RightAlt) || Input.GetKey(KeyCode.AltGr);
         }
 
         private static Vector3 Flat(Vector3 v)

@@ -24,10 +24,13 @@ Building is less of a chore. See how well a piece will be held up before you bui
 - **See the support before you build:** while you place a piece, it already shows the colour the hammer's support view would give it: light blue on the ground, then green, yellow and red as the support gets weaker, and **dark wine** when it has too little and would fall right after you build it.
 - **Undo:** with the hammer out, **Backspace** undoes your last build action. A piece you placed comes down and its materials come back; a piece you removed goes back to the same spot and angle (using its materials). Press again to go further back, up to 20 actions. A piece someone else already took down is skipped, nothing is refunded for it.
 - **Area repair:** hold **Shift** while you repair a piece to also repair every damaged piece within 7 m of it. Each one costs the usual stamina and hammer durability.
-- **Fine placement:** while placing, the **arrow keys** move the piece 5 cm at a time along its own sides, **Page Up** / **Page Down** move it up and down.
+- **Fine placement:** while placing, the **arrow keys** move the piece 5 cm at a time along its own sides, **Page Up** / **Page Down** move it up and down. With **Ctrl** or **Alt** held, the arrows are left to other mods (e.g. Plant Easily's grid).
 - **Copy with the exact angle:** **Shift + middle mouse** (the game's "copy this piece") now also copies the exact angle, fine rotation included.
 - **Build count:** the piece name at the bottom of the screen shows how many you can build with what you carry (**x12**), and **(42 with chests)** when the chests around you have enough for more. Hidden when AzuCraftyBoxes is installed, since it shows its own count.
 - **Clear the build filter:** if another mod adds a filter or search box to the build menu, a small **x** inside it wipes what you typed.
+- **Take ships apart:** the hammer removes ships (raft, karve, longship, drakkar and mod ships) like any piece, giving back their materials. Nobody may be on board; what is in the cargo hold drops in a box, as when a ship breaks.
+- **"New" tab:** the build menu gets a **New** tab with the pieces you learned most recently, newest first.
+- **Ladders without the hops:** a built ladder works like a steep ramp. Walk towards it and you go up at a steady pace, walk back and you go down, stand still and you stay put. No more little jumps, no fall animation, no fall damage.
 
 ### Requirements
 
@@ -55,6 +58,7 @@ Press **F1** in game (requires Configuration Manager) or edit `BepInEx/config/fe
 |---|---|---|
 | NoStaminaCost | on | Removing a piece costs no stamina. |
 | MaterialsToInventory | on | Materials of a removed piece go straight into your inventory. |
+| RemoveShips | on | The hammer takes ships apart like any piece (restart after changing). |
 | SnapEverything | on | Pieces without snap points get some (restart the game after changing). |
 | NoSnapPieces | (empty) | Pieces (prefab names, comma separated) that stay without snap points. |
 | SnapDistance | 0.8 | How close a snap point must come to snap, in metres (game: 0.5). |
@@ -71,6 +75,7 @@ Press **F1** in game (requires Configuration Manager) or edit `BepInEx/config/fe
 | BuildCount | on | The piece name shows how many you can build (x12). |
 | BuildCountChestRange | 20 | Metres around you where chests count for "(42 with chests)". 0 = inventory only. |
 | SupportPreview | on | The piece you place shows its support colour before you build it. |
+| NewPiecesTab | on | A "New" tab with the pieces you learned last (restart after changing). |
 | AreaRepairKey | Left Shift | Hold it while repairing to repair every damaged piece around. |
 | AreaRepairRadius | 7 | Metres around the repaired piece. |
 | NudgeStep | 0.05 | Metres per press of a nudge key. |
@@ -78,6 +83,7 @@ Press **F1** in game (requires Configuration Manager) or edit `BepInEx/config/fe
 | NudgeUp / NudgeDown | Page Up / Page Down | Move the piece you place up and down. |
 | UndoKey | Backspace | Undoes your last build action (any key works, e.g. Z + LeftControl). |
 | UndoHistory | 20 | How many build actions you can undo. |
+| SmoothLadders | on | Built ladders are climbed like a steep ramp instead of in little jumps. |
 | DetailedLog | off | Writes details to the BepInEx log (for bug reports). |
 
 ### Notes
@@ -106,10 +112,13 @@ Construir fica menos cansativo. Veja a sustentação da peça antes de construir
 - **Veja a sustentação antes de construir:** enquanto você posiciona uma peça, ela já mostra a cor que a visão de sustentação do martelo daria: azul claro no chão, depois verde, amarelo e vermelho conforme o apoio enfraquece, e **vinho escuro** quando o apoio é pouco demais e ela cairia logo depois de construída.
 - **Desfazer:** com o martelo na mão, **Backspace** desfaz sua última ação de construção. Uma peça que você colocou é desmontada e o material volta; uma peça que você removeu volta no mesmo lugar e ângulo (gastando o material). Aperte de novo para voltar mais, até 20 ações. Peça que outra pessoa já derrubou é pulada, sem devolver nada.
 - **Conserto em área:** segure **Shift** ao consertar uma peça para consertar também todas as peças danificadas a até 7 m dela. Cada uma custa a stamina e a durabilidade do martelo de sempre.
-- **Ajuste fino:** ao posicionar, as **setas** movem a peça de 5 em 5 cm pelos lados dela, **Page Up** / **Page Down** sobem e descem.
+- **Ajuste fino:** ao posicionar, as **setas** movem a peça de 5 em 5 cm pelos lados dela, **Page Up** / **Page Down** sobem e descem. Com **Ctrl** ou **Alt** apertado, as setas ficam para outros mods (por exemplo, a grade do Plant Easily).
 - **Copiar com o ângulo exato:** **Shift + botão do meio** (o "copiar peça" do jogo) agora copia também o ângulo exato, inclusive do giro fino.
 - **Contador de construção:** o nome da peça embaixo da tela mostra quantas você consegue construir com o que carrega (**x12**), e **(42 with chests)** quando os baús por perto dão para mais. Fica escondido com o AzuCraftyBoxes instalado, que já mostra a própria contagem.
 - **Limpar o filtro de construção:** se outro mod coloca uma caixa de filtro ou busca no menu de construção, um **x** pequeno dentro dela apaga o que você digitou.
+- **Desmontar barcos:** o martelo remove barcos (jangada, karve, longship, drakkar e barcos de mods) como qualquer peça, devolvendo os materiais. Ninguém pode estar a bordo; o que está no porão cai numa caixa, como quando um barco quebra.
+- **Aba "New":** o menu de construção ganha uma aba **New** com as peças que você aprendeu por último, as mais novas primeiro.
+- **Escadas sem pulinhos:** uma escada construída funciona como uma rampa íngreme. Ande em direção a ela e você sobe num ritmo constante, ande para trás e desce, fique parado e não escorrega. Sem pulinhos, sem animação de queda, sem dano de queda.
 
 ### Requisitos
 
@@ -137,6 +146,7 @@ Aperte **F1** no jogo (precisa do Configuration Manager) ou edite `BepInEx/confi
 |---|---|---|
 | NoStaminaCost | ligado | Remover uma peça não gasta stamina. |
 | MaterialsToInventory | ligado | Os materiais da peça removida vão direto para o inventário. |
+| RemoveShips | ligado | O martelo desmonta barcos como qualquer peça (reinicie depois de mudar). |
 | SnapEverything | ligado | Peças sem pontos de encaixe ganham alguns (reinicie o jogo depois de mudar). |
 | NoSnapPieces | (vazio) | Peças (nomes de prefab, separados por vírgula) que ficam sem pontos de encaixe. |
 | SnapDistance | 0.8 | Quão perto o ponto precisa chegar para encaixar, em metros (jogo: 0,5). |
@@ -153,6 +163,7 @@ Aperte **F1** no jogo (precisa do Configuration Manager) ou edite `BepInEx/confi
 | BuildCount | ligado | O nome da peça mostra quantas dá para construir (x12). |
 | BuildCountChestRange | 20 | Metros em volta de você em que os baús contam para "(42 with chests)". 0 = só o inventário. |
 | SupportPreview | ligado | A peça que você posiciona mostra a cor de sustentação antes de construir. |
+| NewPiecesTab | ligado | Uma aba "New" com as peças que você aprendeu por último (reinicie depois de mudar). |
 | AreaRepairKey | Shift esquerdo | Segure ao consertar para consertar todas as peças danificadas em volta. |
 | AreaRepairRadius | 7 | Metros em volta da peça consertada. |
 | NudgeStep | 0.05 | Metros por toque numa tecla de ajuste. |
@@ -160,6 +171,7 @@ Aperte **F1** no jogo (precisa do Configuration Manager) ou edite `BepInEx/confi
 | NudgeUp / NudgeDown | Page Up / Page Down | Sobem e descem a peça. |
 | UndoKey | Backspace | Desfaz sua última ação de construção (qualquer tecla serve, ex.: Z + LeftControl). |
 | UndoHistory | 20 | Quantas ações de construção dá para desfazer. |
+| SmoothLadders | ligado | Escadas construídas sobem como uma rampa íngreme em vez de pulinhos. |
 | DetailedLog | desligado | Escreve detalhes no log do BepInEx (para relatar bugs). |
 
 ### Observações

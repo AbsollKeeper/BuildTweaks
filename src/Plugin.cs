@@ -13,18 +13,18 @@ namespace BuildTweaks
     {
         public const string GUID = "felih.BuildTweaks";
         public const string NAME = "Build Tweaks";
-        public const string VERSION = "1.5.0";
+        public const string VERSION = "1.6.0";
 
         internal static ManualLogSource Log;
         internal static ConfigEntry<bool> FreeRemove;
-        internal static ConfigEntry<bool> RemovedToInventory;
+        internal static ConfigEntry<bool> RemovedToInventory, RemoveShips;
         internal static ConfigEntry<bool> DetailedLog, SnapEverything, MoreAngles, ShowAngle;
         internal static ConfigEntry<string> NoSnapPieces;
         internal static ConfigEntry<float> SnapDistance, RotationStep, FineRotationStep;
         internal static ConfigEntry<KeyboardShortcut> FineRotationKey;
         internal static ConfigEntry<bool> AutoLight, FiresWarm, TorchWarms;
         internal static ConfigEntry<float> AutoLightRange;
-        internal static ConfigEntry<bool> OwnedTag, BuildCount, SupportPreview;
+        internal static ConfigEntry<bool> OwnedTag, BuildCount, SupportPreview, NewPiecesTab, SmoothLadders;
         internal static ConfigEntry<KeyboardShortcut> AreaRepairKey, UndoKey;
         internal static ConfigEntry<float> AreaRepairRadius, NudgeStep, BuildCountChestRange;
         internal static ConfigEntry<int> UndoHistory;
@@ -37,6 +37,8 @@ namespace BuildTweaks
                 "Removing a building piece with the hammer costs no stamina.");
             RemovedToInventory = Config.Bind("1 - Removing", "MaterialsToInventory", true,
                 "The materials of a piece you remove go straight into your inventory. What doesn't fit drops on the ground as usual.");
+            RemoveShips = Config.Bind("1 - Removing", "RemoveShips", true,
+                "Ships (raft, karve, longship, drakkar and mod ships) can be taken apart with the hammer like any piece, giving back their materials. Nobody may be on board; what is in the cargo hold drops in a box, as when a ship breaks. Needs a game restart.");
             SnapEverything = Config.Bind("2 - Snapping", "SnapEverything", true,
                 "Pieces without snap points (chests, furniture, the workbench and more) get some: the corners of their box and the " +
                 "middle of their bottom and top. So they snap beside, on top of and onto other pieces. Needs a game restart.");
@@ -73,6 +75,9 @@ namespace BuildTweaks
             SupportPreview = Config.Bind("5 - Build menu", "SupportPreview", true,
                 "While placing a piece, it takes the colour it will have in the hammer's support view (blue on the ground, green to yellow to red as support gets weaker, dark wine when it will fall right after you build it), " +
                 "so you know how solid it will be before you build it. Red when the placement itself is not allowed, as usual.");
+            NewPiecesTab = Config.Bind("5 - Build menu", "NewPiecesTab", true,
+                "A \"New\" tab in the build menu with the pieces you learned most recently, newest first (the game's Recent tab also has the pieces you just placed). " +
+                "Pieces learned before you installed this are not in it. Needs a restart.");
             AreaRepairKey = Config.Bind("6 - Repair", "AreaRepairKey", new KeyboardShortcut(KeyCode.LeftShift),
                 "Hold this key while repairing a piece with the hammer to also repair every damaged piece around it. " +
                 "Each extra piece costs what repairing it by hand costs (stamina, hammer durability). None = off.");
@@ -94,6 +99,8 @@ namespace BuildTweaks
                 "equipment-slot mods. Any key works, e.g. Z + LeftControl. None = off.");
             UndoHistory = Config.Bind("8 - Undo", "UndoHistory", 20,
                 new ConfigDescription("How many build actions (pieces placed or removed) are remembered for undo.", new AcceptableValueRange<int>(1, 100)));
+            SmoothLadders = Config.Bind("10 - Ladders", "SmoothLadders", true,
+                "Built ladders are climbed at a steady speed, like walking up a steep ramp, instead of the game's little jumps. Walk towards the ladder to climb; running climbs faster.");
             DetailedLog = Config.Bind("9 - Debug", "DetailedLog", false, "Writes details to the BepInEx log.");
             new Harmony(GUID).PatchAll(typeof(Plugin).Assembly);
             Log.LogInfo(NAME + " " + VERSION + " loaded");

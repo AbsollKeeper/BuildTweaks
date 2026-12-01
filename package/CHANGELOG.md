@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6.0
+- Ladders without the hops: a built ladder works like a steep ramp; walk towards it to go up at a steady pace, back to go down, stand still to stay put. Config `SmoothLadders`. / Escadas sem pulinhos: uma escada construída funciona como uma rampa íngreme; ande em direção a ela para subir num ritmo constante, para trás para descer, parado você não escorrega. Config `SmoothLadders`.
+- The hammer takes ships apart like any piece (raft, karve, longship, drakkar, mod ships), giving back their materials; nobody may be on board, the cargo drops in a box. Config `RemoveShips`. / O martelo desmonta barcos como qualquer peça (jangada, karve, longship, drakkar, barcos de mods), devolvendo os materiais; ninguém pode estar a bordo, a carga cai numa caixa. Config `RemoveShips`.
+- A "New" tab in the build menu with the pieces you learned most recently. Config `NewPiecesTab`. / Uma aba "New" no menu de construção com as peças que você aprendeu por último. Config `NewPiecesTab`.
+- Fine placement leaves Ctrl + arrows and Alt + arrows to other mods (Plant Easily sizes its crop grid with Ctrl + arrows). / O ajuste fino deixa Ctrl + setas e Alt + setas para outros mods (o Plant Easily muda a grade com Ctrl + setas).
+
 ## 1.5.0
 - A small x inside the build menu's filter or search box (added by another mod) clears it. / Um x pequeno dentro da caixa de filtro ou busca do menu de construção (colocada por outro mod) apaga o que foi digitado.
 
